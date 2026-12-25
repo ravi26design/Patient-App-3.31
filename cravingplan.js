@@ -243,7 +243,7 @@
     else { const e = [1, 2, 3].find(k => !a['c' + k]); if (!e) return toast('You can choose up to 3'); a['c' + e] = name; }
   }
   const PLAN_ART = '<svg class="cpl-art" viewBox="0 0 200 130" aria-hidden="true" preserveAspectRatio="xMaxYMax slice"><path d="M0 100c30-34 62-34 92-10s60 22 108-14v54H0z" fill="rgba(255,255,255,.35)"/><path d="M60 130c0-34 8-58 30-78 4 26 0 54-30 78z" fill="#8ED0A5"/><path d="M96 130c-6-30 2-58 28-84 6 28 0 60-28 84z" fill="#6DBB8C"/><path d="M150 130c-4-24 2-46 22-64 4 22 0 46-22 64z" fill="#8ED0A5"/><circle cx="170" cy="24" r="9" fill="rgba(255,255,255,.7)"/></svg>';
-  const backBtn = () => { const i = VIS.findIndex(a => a.id === CP.act.id); return i > 0 ? `<button class="btn ghost" data-act="cp-prevact">Back</button>` : ''; };
+  const backBtn = () => { const i = VIS.findIndex(a => a.id === CP.act.id); return i > 0 ? `<button class="btn ghost" data-act="cp-prevact">Back</button>` : `<button class="btn ghost" data-act="cp-cancel-ask">Cancel</button>`; };
   const saveLabel = () => nextAct(CP.act.id) ? 'Continue' : 'Save and Finish';
   const STEPNAME_ = { 'craving-plan': 'Craving plan', triggers: 'Triggers', track: 'Track' };
   const stepBar = () => `<div class="cpt" role="tablist" aria-label="Steps">${VIS.map((a, n) => { const d = entries(a.id).length > 0, cur = CP.act && CP.act.id === a.id, ok = unlocked(a.id);
@@ -487,6 +487,19 @@
     'cp-strat': el => { toggleStrat(el.dataset.s); draft(); const k = CP.layer.scrollTop; $('.cp-body', CP.layer).innerHTML = body(); CP.layer.scrollTop = k; },
     'cp-prevact': () => { const i = VIS.findIndex(a => a.id === CP.act.id); if (i > 0) switchAct(VIS[i - 1]); },
     'cp-cancel': () => { stopGuide(); popLayer(CP.layer); },
+    'cp-cancel-ask': () => {   // ask first, then cancel
+      if ($('.cp-confirm')) return;
+      const l = pushLayer(`<div class="sheet trig lo-sheet cp-confirm"><span class="grab"></span>
+        <h2>Cancel this activity?</h2>
+        <p class="trig-p">What you have entered on this page will not be saved.</p>
+        <div class="lo-btns"><button class="btn ghost lo-cancel" data-act="close-layer">Keep going</button><button class="btn lo-yes" data-act="cp-cancel-yes">Yes, cancel</button></div></div>`, 'sheet-wrap');
+      l.addEventListener('click', e => { if (e.target === l) popLayer(l); });
+    },
+    'cp-cancel-yes': () => {
+      const act = CP.act; if (act) { drafts()[act.id] = null; save(); CP.a = blank(act); }
+      stopGuide(); $$('.layer').filter(x => x.querySelector('.cp-confirm')).forEach(popLayer); if (CP.layer) popLayer(CP.layer);
+      if (typeof tab !== 'undefined' && tab === 'home') renderHome();
+    },
     'cp-save': () => {
       if (CP.act.custom === 'plan') { if (selected().length < 2) return toast('Choose at least 2 strategies'); if (!String(CP.a.name || '').trim()) CP.a.name = 'My craving plan'; }
       const a = JSON.parse(JSON.stringify(CP.a)), first = !CP.editId && !entries(CP.act.id).length;

@@ -780,3 +780,4 @@ ol.cp-ls li{margin:0 0 10px}
 .cpt-s{-webkit-appearance:none;appearance:none;align-items:stretch;width:100%}
 .cpt-s i{display:block;width:100%;min-width:100%;flex:0 0 7px;height:7px;min-height:7px;align-self:stretch;font-style:normal;background-clip:padding-box}
 .cpt{width:100%}
+.cp-layer .cpl-nav .btn.ghost[data-act=cp-cancel-ask]{flex:0 0 96px!important;width:96px!important}
