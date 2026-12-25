@@ -714,3 +714,16 @@ ol.cp-ls li{margin:0 0 10px}
 /* reopened topic shows it is done */
 .cps-done{display:inline-flex;align-items:center;gap:5px;margin:-4px 0 12px;padding:4px 10px;border-radius:999px;background:#E6F5EC;color:#1E7A4B;font-size:13px;font-weight:600}
 .cps-foot .btn.ok.seen{animation:none}
+
+/* Got it -> ring -> tick -> Marked as done */
+.cps-foot .btn.ld{display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cps-ring{transform-origin:50% 50%;animation:cpsSpin .8s linear infinite}
+.cps-ring circle{stroke-dasharray:50 70;animation:cpsRing .75s ease-in-out forwards}
+@keyframes cpsSpin{to{transform:rotate(360deg)}}
+@keyframes cpsRing{0%{stroke-dasharray:6 70}100%{stroke-dasharray:52 70}}
+.cps-tick .cps-tc{stroke-dasharray:70;stroke-dashoffset:70;animation:cpsDraw .35s ease-out forwards}
+.cps-tick .cps-tp{stroke-dasharray:22;stroke-dashoffset:22;animation:cpsDraw .3s .3s ease-out forwards}
+@keyframes cpsDraw{to{stroke-dashoffset:0}}
+.cps-foot .btn.ok span{opacity:0;animation:cqin .3s .55s ease-out forwards}
+.cps-foot .btn.ok.seen span{opacity:1;animation:none}
+.cps-foot .btn.ok.seen .cps-tick .cps-tc,.cps-foot .btn.ok.seen .cps-tick .cps-tp{animation:none;stroke-dashoffset:0}
