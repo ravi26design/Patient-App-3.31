@@ -762,3 +762,7 @@ ol.cp-ls li{margin:0 0 10px}
 .cp-layer .cp-wrap>.cp-nav{display:flex!important;gap:10px;align-items:center}
 .cp-layer .cpl-nav .btn.ghost{flex:0 0 96px!important;width:96px!important;min-width:0!important}
 .cp-layer .cpl-nav .btn:not(.ghost){flex:1 1 auto!important;width:auto!important;min-width:0}
+
+/* activity pages: close (X) on the right, title centred */
+.cp-xhead{display:flex;align-items:center;justify-content:space-between}
+.cp-xhead .plain-btn{margin-left:auto}

@@ -432,7 +432,7 @@
   function openAct(act) {
     CP.lesson = null; CP.act = act; CP.a = blank(act); CP.step = 0; CP.editId = null; CP.intro = true; CP.guided = false; CP.reward = null;
     const d = drafts()[act.id]; if (d) { Object.assign(CP.a, d.a); CP.step = d.step || 0; CP.editId = d.editId || null; }
-    CP.layer = pushLayer(`${mdHead(act.t)}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer'); CP.layer._cleanup = stopGuide; paint(body());
+    CP.layer = pushLayer(`<div class="layer-top fin-head md-head cp-xhead"><span class="md-sp"></span><span class="fh-t">${act.t}</span><button class="plain-btn" data-act="close-layer" aria-label="Close">${ic('x', 22, 2)}</button></div><div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer'); CP.layer._cleanup = stopGuide; paint(body());
   }
   function startAct(act) {   // a fresh start goes straight to step 1; a saved or half-done one shows its intro with the options
     openAct(act); switchAct(act);   // always straight into the form: a draft or the latest saved entry loads, otherwise it is blank
