@@ -375,7 +375,7 @@ function homeNextCard(last) {
 function renderWaitHome() {
   $('#nav').hidden = true;   // no bottom bar while waiting for Monday
   $('#v-home').innerHTML = `
-  <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><img class="oh-logo" src="assets/logo.webp" alt="RudraHealth.ai"></div><button class="wm-help" data-act="help">Help</button></div>
+  <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><span class="oh-ttl">Insights</span></div><button class="wm-help" data-act="help">Help</button></div>
   <h1 class="oh-hey"><span>Hey,</span> ${esc(S.name || 'friend')}</h1>
   <div class="wm-card"><svg class="wm-ill" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="86" rx="82" ry="54" fill="#DCE8F6"/><ellipse cx="100" cy="86" rx="58" ry="38" fill="#DCE8F6" opacity=".7"/><g fill="#5B8FC0" opacity=".5"><circle cx="34" cy="40" r="3"/><circle cx="170" cy="34" r="2.5"/><circle cx="162" cy="118" r="3"/><circle cx="40" cy="112" r="2.2"/></g><rect x="46" y="34" width="108" height="92" rx="16" fill="#fff" stroke="#5B8FC0" stroke-width="3"/><path d="M46 62h108" stroke="#5B8FC0" stroke-width="3" fill="none"/><path d="M74 26v16M126 26v16" stroke="#5B8FC0" stroke-width="3" stroke-linecap="round"/><g fill="#5B8FC0" opacity=".4"><circle cx="72" cy="84" r="5"/><circle cx="100" cy="84" r="5"/><circle cx="128" cy="84" r="5"/><circle cx="72" cy="106" r="5"/></g><circle cx="100" cy="106" r="7" fill="#5B8FC0"/></svg>
     <h2>You’re all set</h2>
@@ -392,7 +392,7 @@ function renderHome() {
   const week = Array.from({ length: 7 }, (_, k) => { const d = daysAgo(6 - k); return { done: S.history.some(h => h.date === d) || (k === 6 && done), now: k === 6 }; });
   const wdone = week.filter(x => x.done).length;
   v.innerHTML = `
-  <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><img class="oh-logo" src="assets/logo.webp" alt="RudraHealth.ai"></div>
+  <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><span class="oh-ttl">Insights</span></div>
     <div class="oh-actions"><button class="oh-chip" data-act="open-map" aria-label="Location reflection">${ic('pin', 22, 1.6)}${S.locDone === today() ? '' : '<span class="lc-bdg">2</span>'}</button></div></div>
   <h1 class="oh-hey"><span>Hey,</span> ${esc(S.name || 'friend')}</h1><p class="oh-sub">Take a breath - one small step today.</p>
   ${homeScoreCard(last)}
