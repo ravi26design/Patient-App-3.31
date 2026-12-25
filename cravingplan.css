@@ -727,3 +727,4 @@ ol.cp-ls li{margin:0 0 10px}
 .cps-foot .btn.ok span{opacity:0;animation:cqin .3s .55s ease-out forwards}
 .cps-foot .btn.ok.seen span{opacity:1;animation:none}
 .cps-foot .btn.ok.seen .cps-tick .cps-tc,.cps-foot .btn.ok.seen .cps-tick .cps-tp{animation:none;stroke-dashoffset:0}
+.cpi-meter{display:none!important}

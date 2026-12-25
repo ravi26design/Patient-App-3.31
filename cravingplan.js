@@ -359,7 +359,7 @@
   const WAVES = '<svg class="cpi-art" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52c40-30 80-30 120 0s80 30 120 0 60-22 80-8v46H0z" fill="rgba(255,255,255,.14)"/><path d="M0 68c45-26 85-26 125 0s75 24 115 0 55-16 80-4v26H0z" fill="rgba(255,255,255,.2)"/></svg>';
   function introHTML() {
     const n = LESSONS.length, got = LESSONS.filter(l => INTRO.opened[l.id]).length;
-    return `<div class="cp-wrap cpi"><div class="cpi-hero"><span class="cpi-wave">${ic('wave', 24, 1.8)}</span><h2>Understand cravings first</h2>${got ? `<div class="cpi-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${got}"><i style="width:${got / n * 100}%"></i></div>` : ''}${WAVES}</div>
+    return `<div class="cp-wrap cpi"><div class="cpi-hero"><span class="cpi-wave">${ic('wave', 24, 1.8)}</span><h2>Understand cravings first</h2>${WAVES}</div>
       <div class="cpi-list">${LESSONS.map((l, k) => `<button class="cpi-card cpi-t${k}${INTRO.opened[l.id] ? ' done' : ''}" data-act="cp-itopic" data-id="${l.id}"><span class="cpi-num">${ic(MICON[l.id], 22, 1.8)}${INTRO.opened[l.id] ? `<i class="cpi-ok">${ic('check', 11, 3.4)}</i>` : ''}</span><span class="cpi-tx"><b>${SHORT[l.id][0]}</b><small>${SHORT[l.id][1]}</small></span><span class="cpi-go">${ic('chev', 16, 2.2)}</span></button>`).join('')}</div>
       <div class="cpi-cta"><button class="btn cp-go" data-act="cp-istart">Let’s start</button></div></div>`;
   }
