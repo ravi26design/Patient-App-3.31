@@ -661,6 +661,6 @@ ol.cp-ls li{margin:0 0 10px}
 #phone .nav,.nav{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;transform:none!important;margin:0!important;border-radius:22px 22px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;border-top:1px solid #E9EDF2!important;background:#fff!important;box-shadow:0 -4px 16px rgba(40,60,90,.05)!important}
 
 /* reading page: tighter top spacing */
-.cpi-layer .cp-body{padding-top:0!important}
-.cpi-hero{padding:0 2px 6px!important;margin:0 0 6px!important}
+.cpi-layer .cp-body{padding-top:8px!important}
+.cpi-hero{padding:6px 2px 8px!important;margin:0 0 6px!important;position:relative;z-index:2;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
 .cpi-hero h2{font-size:28px!important;line-height:1.12!important}
