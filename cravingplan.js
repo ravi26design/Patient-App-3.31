@@ -365,7 +365,7 @@
   }
   const introPaint = () => { const b = $('.cp-body', INTRO.layer); const k = INTRO.layer.scrollTop; b.innerHTML = introHTML(); INTRO.layer.scrollTop = k; };
   function openIntro() {
-    INTRO.opened = {}; INTRO.layer = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer cpi-layer'); introPaint();
+    INTRO.opened = Object.assign({}, S.cpOpened || {}); INTRO.layer = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer cpi-layer'); introPaint();
   }
   function closeTopic() { const sh = INTRO.sheet; if (!sh) return; INTRO.sheet = null; sh.classList.remove('in'); setTimeout(() => sh.remove(), 280); }
   function openTopic(l) {   // full text in a bottom sheet over the list
@@ -453,7 +453,7 @@
       setTimeout(() => {
         el.classList.remove('ld'); el.classList.add('ok');
         el.innerHTML = '<svg class="cps-tick" viewBox="0 0 28 28" width="26" height="26"><circle class="cps-tc" cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.4"/><path class="cps-tp" d="M8.5 14.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Marked as done</span>';
-        setTimeout(() => { if (id) INTRO.opened[id] = 1; closeTopic(); introPaint(); }, 1000);
+        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } closeTopic(); introPaint(); }, 1000);
       }, 750);
     },
     'cp-istart': () => introDone(),
@@ -518,6 +518,18 @@
     if (!t.classList.contains('cp-in')) return;
     CP.a[t.dataset.k] = t.value; draft();
   });
+  /* remember the page the person is on, so a refresh (or coming back) lands on the same page */
+  (function () {
+    const saved = S.cpPos || null;
+    const place = () => { const ls = $$('.layer'), top = ls[ls.length - 1]; if (!top) return null; if (top.classList.contains('cpi-layer')) return { v: 'intro' }; if (CP.layer && top === CP.layer && CP.act) return { v: 'act', id: CP.act.id }; return null; };
+    const track = () => setInterval(() => { try { const p = place(), a = p ? JSON.stringify(p) : '', b = S.cpPos ? JSON.stringify(S.cpPos) : ''; if (a !== b) { S.cpPos = p; save(); } } catch (e) { } }, 400);
+    window.addEventListener('DOMContentLoaded', () => setTimeout(() => {
+      try {
+        if (saved && S.onboarded && !$$('.layer').length) { if (saved.v === 'intro') openIntro(); else if (saved.v === 'act' && actOf(saved.id)) startAct(actOf(saved.id)); }
+      } catch (e) { }
+      track();
+    }, 1000));
+  })();
   window.focusKey = () => 'cravings';   // today's activity is always Managing Cravings
   window.CP_ACTIVITIES = ACTS;
 })();
