@@ -641,3 +641,6 @@ ol.cp-ls li{margin:0 0 10px}
 .cpi-card{border:1px solid #E4EAF1;box-shadow:none!important}
 .cpi-cta .btn,.cpi-cta button{background:#5A88BA!important;color:#fff!important;height:56px;font-size:17px;box-shadow:0 6px 14px rgba(62,99,147,.2)}
 .cps-foot .btn,.cps-foot button{background:#5A88BA!important;color:#fff!important;box-shadow:0 6px 14px rgba(62,99,147,.2)}
+
+/* prototype: no login / log out / reset / replay intro anywhere */
+[data-act=me-logout],[data-act=me-reset],[data-act=me-replay],.me-logout{display:none!important}

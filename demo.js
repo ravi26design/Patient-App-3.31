@@ -7,3 +7,5 @@
     S.firstMonday = null; save();
   } catch (e) { }
 })();
+/* belt and braces: these actions can never send the user back to sign-up */
+window.addEventListener('DOMContentLoaded', function () { try { ['me-logout', 'me-reset', 'me-replay', 'lo-yes'].forEach(function (k) { ACT[k] = function () { }; }); } catch (e) { } });
