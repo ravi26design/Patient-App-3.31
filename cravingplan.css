@@ -786,3 +786,5 @@ ol.cp-ls li{margin:0 0 10px}
 .cp-layer .cp-wrap:has(>.cp-nav){padding-bottom:0!important;margin-bottom:0!important}
 .cp-layer .cp-body:has(.cp-nav){padding-bottom:0!important}
 .cp-layer .cp-wrap>.cp-nav{position:sticky!important;bottom:0!important;margin:10px -16px 0!important;padding:12px 16px 14px!important;background:#F7F6F2!important;border-top:1px solid #ECEEF1;z-index:5}
+/* no "Coping activity #N" label */
+.cpl-ch small{display:none!important}
