@@ -664,3 +664,8 @@ ol.cp-ls li{margin:0 0 10px}
 .cpi-layer .cp-body{padding-top:8px!important}
 .cpi-hero{padding:6px 2px 8px!important;margin:0 0 6px!important;position:relative;z-index:2;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
 .cpi-hero h2{font-size:28px!important;line-height:1.12!important}
+
+/* CTAs: compact, not oversized */
+.cpl-save,.cpl-nav .btn,.cpi-cta .btn,.cpi-cta button,.cps-foot .btn,.cps-foot button,.cps-saved .btn,.cpd-act .btn{height:48px!important;min-height:0!important;font-size:15.5px!important;font-weight:600;border-radius:24px!important;padding:0 20px}
+.cpl-nav .btn.ghost{flex:0 0 auto;min-width:92px}
+.cps-foot,.cpi-cta{padding-top:10px!important;padding-bottom:12px!important}
