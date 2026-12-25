@@ -757,3 +757,8 @@ ol.cp-ls li{margin:0 0 10px}
 .cpl .cpl-sec .cpl-sh{margin-bottom:14px}
 .cpl .cpl-sec .cpl-grid{margin-top:-6px!important}
 .cpl .cpl-name{margin-bottom:6px}
+
+/* bottom bar: Back (small) + Continue (fills the rest), side by side */
+.cp-layer .cp-wrap>.cp-nav{display:flex!important;gap:10px;align-items:center}
+.cp-layer .cpl-nav .btn.ghost{flex:0 0 96px!important;width:96px!important;min-width:0!important}
+.cp-layer .cpl-nav .btn:not(.ghost){flex:1 1 auto!important;width:auto!important;min-width:0}

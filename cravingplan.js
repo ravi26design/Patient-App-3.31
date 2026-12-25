@@ -244,7 +244,7 @@
   }
   const PLAN_ART = '<svg class="cpl-art" viewBox="0 0 200 130" aria-hidden="true" preserveAspectRatio="xMaxYMax slice"><path d="M0 100c30-34 62-34 92-10s60 22 108-14v54H0z" fill="rgba(255,255,255,.35)"/><path d="M60 130c0-34 8-58 30-78 4 26 0 54-30 78z" fill="#8ED0A5"/><path d="M96 130c-6-30 2-58 28-84 6 28 0 60-28 84z" fill="#6DBB8C"/><path d="M150 130c-4-24 2-46 22-64 4 22 0 46-22 64z" fill="#8ED0A5"/><circle cx="170" cy="24" r="9" fill="rgba(255,255,255,.7)"/></svg>';
   const backBtn = () => { const i = VIS.findIndex(a => a.id === CP.act.id); return i > 0 ? `<button class="btn ghost" data-act="cp-prevact">Back</button>` : ''; };
-  const saveLabel = () => nextAct(CP.act.id) ? 'Save and Continue' : 'Save and Finish';
+  const saveLabel = () => nextAct(CP.act.id) ? 'Continue' : 'Save and Finish';
   const STEPNAME_ = { 'craving-plan': 'Craving plan', triggers: 'Triggers', track: 'Track' };
   const stepBar = () => `<div class="cpt" role="tablist" aria-label="Steps">${VIS.map((a, n) => { const d = entries(a.id).length > 0, cur = CP.act && CP.act.id === a.id, ok = unlocked(a.id);
     return `<button type="button" class="cpt-s${d ? ' done' : ''}${cur ? ' cur' : ''}${ok ? '' : ' lock'}" role="tab" aria-selected="${cur}" data-act="cp-tab" data-id="${a.id}"${ok ? '' : ' disabled'}><i></i><b>${STEPNAME_[a.id] || a.t}</b></button>`; }).join('')}</div>`;
