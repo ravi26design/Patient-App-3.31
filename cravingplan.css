@@ -767,3 +767,4 @@ ol.cp-ls li{margin:0 0 10px}
 .cp-xhead{display:flex;align-items:center;justify-content:space-between}
 .cp-xhead .plain-btn{margin-left:auto}
 .cp-xhead .fh-t{visibility:hidden}
+.cp-xhead .plain-btn{visibility:hidden;pointer-events:none}
