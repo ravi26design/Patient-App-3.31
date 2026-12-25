@@ -788,3 +788,15 @@ ol.cp-ls li{margin:0 0 10px}
 .cp-layer .cp-wrap>.cp-nav{position:sticky!important;bottom:0!important;margin:10px -16px 0!important;padding:12px 16px 14px!important;background:#F7F6F2!important;border-top:1px solid #ECEEF1;z-index:5}
 /* no "Coping activity #N" label */
 .cpl-ch small{display:none!important}
+
+/* plan name field: matches the answer boxes, calm and clear */
+.cpl .cpl-name{margin:0 0 4px}
+.cpl .cpl-name>span:first-child{display:block;margin-bottom:8px;font-size:13.5px;font-weight:600;color:#4A5663}
+.cpl .cpl-nw{display:block;position:relative}
+.cpl .cpl-nw .cp-in{width:100%;min-height:52px!important;height:52px;padding:15px 16px 15px 48px!important;border:1px solid #E1E7EE!important;border-radius:16px!important;background:#F7F9FC!important;box-shadow:none!important;font-size:16.5px;font-weight:600;color:#26313B;line-height:1.3;resize:none;overflow:hidden;transition:border-color .2s,background .2s,box-shadow .2s}
+.cpl .cpl-nw .cp-in::placeholder{font-weight:400;color:#9AA5B1}
+.cpl .cpl-nw .cp-in:focus{outline:0;background:#fff!important;border-color:#5A88BA!important;box-shadow:0 0 0 3px rgba(90,136,186,.18)!important}
+.cpl .cpl-nw svg{left:15px;width:20px;height:20px;color:#5A88BA}
+/* plan name: no pencil icon */
+.cpl .cpl-nw svg{display:none!important}
+.cpl .cpl-nw .cp-in{padding-left:16px!important}
