@@ -728,3 +728,32 @@ ol.cp-ls li{margin:0 0 10px}
 .cps-foot .btn.ok.seen span{opacity:1;animation:none}
 .cps-foot .btn.ok.seen .cps-tick .cps-tc,.cps-foot .btn.ok.seen .cps-tick .cps-tp{animation:none;stroke-dashoffset:0}
 .cpi-meter{display:none!important}
+
+/* ===== Make a Craving Plan: clean grouped-list look ===== */
+.cpl .cpl-hero{padding:16px 18px 14px;margin:0 0 12px}
+.cpl .cpl-hero h2{font-size:26px!important;margin:0 0 6px!important}
+.cpl .cpl-hero p{max-width:none!important;font-size:14.5px;line-height:1.4;color:#5B6673;margin:0 0 12px}
+.cpl .cpl-meta{padding-top:10px;gap:16px;font-size:13px;color:#6B7886}
+.cpl .cpl-sec{padding:16px 16px 8px;margin:0 0 12px;border-radius:22px}
+.cpl .cpl-sh{margin-bottom:6px}
+.cpl .cpl-sh b{font-size:17px}.cpl .cpl-sh small{font-size:13px}
+/* strategy rows: one calm list, hairlines between, ticks on the right */
+.cpl .cpl-grid{display:block!important;margin:0 -16px 4px!important}
+.cpl .cpl-sec .cpl-s,.cpl .cpl-s{display:grid!important;grid-template-columns:40px 1fr;align-items:center;gap:0 12px;width:100%;min-height:64px;padding:10px 52px 10px 16px;margin:0;border:0!important;border-top:1px solid #EEF1F5!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.cpl .cpl-grid .cpl-s:first-child{border-top:0!important}
+.cpl .cpl-s .cpl-ic{grid-row:1 / span 2;width:40px;height:40px;border-radius:12px}
+.cpl .cpl-s b{margin:0;font-size:15.5px;line-height:1.25;color:#26313B}
+.cpl .cpl-s small{font-size:12.5px;line-height:1.3;color:#8A93A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cpl .cpl-s .cpl-ck{right:16px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1.5px solid #CBD5E1;background:#fff}
+.cpl .cpl-s.on{background:#F4FAF6!important}
+.cpl .cpl-s.on .cpl-ck{background:#2E9E62;border-color:#2E9E62}
+/* build section */
+.cpl .cpl-sec .cp-fld>span{font-size:13.5px;font-weight:600;color:#4A5663}
+.cpl .cpl-name .cp-in,.cpl .cpl-c .cp-in{font-size:15.5px}
+.cpl .cpl-sec .cpl-c{padding:14px 0 2px!important;margin:4px 0 0}
+.cpl .cpl-ch small{font-size:11px}
+.cpl .cpl-ch b{font-size:15.5px}
+.cpl .cpl-div{display:none}
+.cpl .cpl-sec .cpl-sh{margin-bottom:14px}
+.cpl .cpl-sec .cpl-grid{margin-top:-6px!important}
+.cpl .cpl-name{margin-bottom:6px}

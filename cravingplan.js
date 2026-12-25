@@ -259,7 +259,7 @@
   function planHTML() {
     const a = CP.a, sel = selected(), n = sel.length, done = entries('craving-plan').length, idx = VIS.findIndex(x => x.id === 'craving-plan');
     return `<div class="cp-wrap cpl">${stepBar()}
-      <div class="cpl-hero">${PLAN_ART}<h2>Make a Craving Plan</h2><p>Use coping strategies to create a personal plan for how you will deal with cravings. They can come when you least expect them, so it is good to be prepared.</p>
+      <div class="cpl-hero">${PLAN_ART}<h2>Make a Craving Plan</h2><p>Pick a few coping strategies and write how you will use each one when a craving hits.</p>
         <div class="cpl-meta"><span>${ic('clock', 16, 1.8)}5–10 minutes</span><span>${ic('book', 16, 1.8)}Saved in your Notebook</span></div></div>
       <section class="cpl-sec"><div class="cpl-sh"><span class="cpl-n">1</span><div><b>Choose 2 or 3 coping strategies</b><small>Pick the ones you want in your plan.</small></div></div>
       <div class="cpl-grid">${STRATS.map(x => { const on = sel.includes(x.n); return `<button type="button" class="cpl-s ${x.tone}${on ? ' on' : ''}" data-act="cp-strat" data-s="${esc(x.n)}" aria-pressed="${on}"><span class="cpl-ck">${ic('check', 12, 3.4)}</span><span class="cpl-ic">${ic(x.ic, 22, 1.7)}</span><b>${x.n}</b><small>${x.sub}</small></button>`; }).join('')}</div></section>
