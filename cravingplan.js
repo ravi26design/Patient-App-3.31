@@ -369,9 +369,9 @@
   }
   function closeTopic() { const sh = INTRO.sheet; if (!sh) return; INTRO.sheet = null; sh.classList.remove('in'); setTimeout(() => sh.remove(), 280); }
   function openTopic(l) {   // full text in a bottom sheet over the list
-    closeTopic(); INTRO.opened[l.id] = 1;
+    closeTopic(); INTRO.cur = l.id;
     const sh = document.createElement('div'); sh.className = 'cps';
-    sh.innerHTML = `<div class="cps-back" data-act="cp-itclose"></div><div class="cps-panel" role="dialog" aria-modal="true" aria-label="${esc(l.t)}"><div class="cps-head"><span class="cps-grab"></span></div><div class="cps-scroll"><h2>${l.t}</h2>${l.blocks.map(blockHTML).join('')}</div><div class="cps-foot"><button class="btn" data-act="cp-itclose">Got it</button></div></div>`;
+    sh.innerHTML = `<div class="cps-back" data-act="cp-itclose"></div><div class="cps-panel" role="dialog" aria-modal="true" aria-label="${esc(l.t)}"><div class="cps-head"><span class="cps-grab"></span></div><div class="cps-scroll"><h2>${l.t}</h2>${l.blocks.map(blockHTML).join('')}</div><div class="cps-foot"><button class="btn" data-act="cp-itgot">Got it</button></div></div>`;
     const panel = $('.cps-panel', sh), head = $('.cps-head', sh); let y0 = null, dy = 0;
     head.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; panel.style.transition = 'none'; head.setPointerCapture(e.pointerId); });
     head.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = `translateY(${dy}px)`; });
@@ -446,6 +446,10 @@
     'focus-open': () => openIntro(),
     'cp-itopic': el => openTopic(lessonOf(el.dataset.id)),
     'cp-itclose': () => closeTopic(),
+    'cp-itgot': el => {   // button turns green with a tick, then the sheet closes and the row gets its tick
+      if (el.classList.contains('ok')) return; el.classList.add('ok'); el.innerHTML = ic('check', 20, 3) + '<span>Done</span>';
+      const id = INTRO.cur; setTimeout(() => { if (id) INTRO.opened[id] = 1; closeTopic(); introPaint(); }, 650);
+    },
     'cp-istart': () => introDone(),
     'cp-open': el => {
       if (unlocked(el.dataset.id)) startAct(actOf(el.dataset.id));

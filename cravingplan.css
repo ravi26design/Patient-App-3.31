@@ -686,3 +686,15 @@ ol.cp-ls li{margin:0 0 10px}
 .cpi-layer .cp-wrap,.cpi-layer .cp-wrap>*{animation:none!important;opacity:1!important;transform:none!important}
 .cpi-hero,.cpi-hero h2{background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important}
 .cpi-hero::before,.cpi-hero::after{display:none!important;content:none!important}
+
+/* topic marked done after "Got it" */
+.cpi-card.done{background:#F2FAF5!important;border-color:#BFE3CE!important}
+.cpi-card.done .cpi-ok{background:#2E9E62;color:#fff}
+
+/* Got it: turns green with a tick (CTA style), row tick pops in */
+.cps-foot .btn{transition:background .25s ease,transform .2s ease,box-shadow .25s ease}
+.cps-foot .btn:active{transform:scale(.97)}
+.cps-foot .btn.ok{background:#2E9E62!important;box-shadow:0 6px 14px rgba(46,158,98,.28)!important;display:flex;align-items:center;justify-content:center;gap:8px;animation:cqpop .35s cubic-bezier(.2,1.4,.4,1)}
+.cps-foot .btn.ok svg{stroke:#fff}
+.cpi-card.done .cpi-ok{animation:cqpop .45s cubic-bezier(.2,1.4,.4,1)}
+.cpi-card.done{animation:cqin .3s ease-out}
