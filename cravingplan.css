@@ -768,3 +768,8 @@ ol.cp-ls li{margin:0 0 10px}
 .cp-xhead .plain-btn{margin-left:auto}
 .cp-xhead .fh-t{visibility:hidden}
 .cp-xhead .plain-btn{visibility:hidden;pointer-events:none}
+/* activity pages: nothing in the top bar, only keep clear of the status bar */
+.cp-xhead{padding-bottom:0!important;min-height:0!important;height:auto!important}
+.cp-xhead .plain-btn,.cp-xhead .fh-t,.cp-xhead .md-sp{display:none!important}
+.cp-layer .cp-xhead+.cp-body{padding-top:2px!important}
+.cp-layer .cp-xhead+.cp-body{padding-top:10px!important}
