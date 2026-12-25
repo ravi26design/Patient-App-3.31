@@ -1252,7 +1252,7 @@ function rrTrend(prevs, cur) {
 }
 
 /* ═════════ GATE - Home stays hidden until today's reflection and activity are done ═════════ */
-const GATE_ON = !/notrigger|nogate/.test(location.search);
+const GATE_ON = false;   // Home is always open in this prototype
 const gateOn = () => GATE_ON && !!S.onboarded && !waitingForMonday() && (!checkedInToday() || S.focusDone !== today());
 const updGate = () => document.documentElement.classList.toggle('gated', gateOn());
 function gateRoute() {
