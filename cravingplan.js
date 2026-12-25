@@ -377,6 +377,17 @@
     head.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = `translateY(${dy}px)`; });
     const end = () => { if (y0 === null) return; y0 = null; panel.style.transition = ''; if (dy > 90) closeTopic(); else panel.style.transform = ''; };
     head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+    /* swipe / drag down anywhere on the sheet (when the text is at the top) closes it */
+    const sc = $('.cps-scroll', sh); let ty = null, tdy = 0, mouse = false;
+    const begin = y => { ty = y; tdy = 0; };
+    const move = (y, ev) => { if (ty === null) return; const d = y - ty; if (d > 0 && sc.scrollTop <= 0) { tdy = d; panel.style.transition = 'none'; panel.style.transform = `translateY(${d}px)`; if (ev.cancelable) ev.preventDefault(); } else if (tdy) { tdy = 0; panel.style.transform = ''; } };
+    const fin = () => { if (ty === null) return; ty = null; panel.style.transition = ''; if (tdy > 90) closeTopic(); else panel.style.transform = ''; tdy = 0; };
+    panel.addEventListener('touchstart', e => begin(e.touches[0].clientY), { passive: true });
+    panel.addEventListener('touchmove', e => move(e.touches[0].clientY, e), { passive: false });
+    panel.addEventListener('touchend', fin); panel.addEventListener('touchcancel', fin);
+    panel.addEventListener('mousedown', e => { if (e.target.closest('button,.cps-head')) return; mouse = true; begin(e.clientY); });
+    window.addEventListener('mousemove', e => { if (mouse) move(e.clientY, e); });
+    window.addEventListener('mouseup', () => { if (mouse) { mouse = false; fin(); } });
     $('#phone').appendChild(sh); INTRO.sheet = sh; requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('in'))); introPaint();
   }
   function introDone() {   // reading all 5 modules counts as finishing those lessons (20 XP each, once)
