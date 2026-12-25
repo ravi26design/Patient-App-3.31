@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rudra Health · Emotion screen options</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F2;--card:#fff;--ink:#1F2A37;--sub:#5C6975;--mute:#8A94A0;--line:#E0EAF4;--fill:#EEF2F6;--blue:#6C9FCC;--blue-d:#3E6E9E;--blue-t:#EAF2FA;--sage:#4E8A66;--sage-t:#E3F0E6;--gold:#A27A22;--gold-t:#F7EFD7;--coral:#C25445;--coral-t:#FBE9E5;--lav:#6B5BA8;--lav-t:#ECE8F7;--f-ui:'Inter',system-ui,sans-serif;--f-disp:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EDF2;color:var(--ink);font-family:var(--f-ui);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 80px}
+h1{margin:0 0 6px;font:500 34px var(--f-disp);letter-spacing:-.02em}
+.lead{margin:0 0 26px;color:var(--sub);max-width:680px;font-size:16px}
+.grp{margin:38px 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.grid{display:grid;gap:28px 22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.item{display:flex;flex-direction:column;align-items:center;gap:12px}
+.item h3{margin:0;font-size:16px;font-weight:700;text-align:center}.item h3 em{display:block;font-style:normal;font-weight:500;font-size:13px;color:var(--sub);margin-top:2px}
+.tag{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;background:var(--blue-t);color:var(--blue-d)}
+.cur .tag{background:var(--sage-t);color:var(--sage)}
+/* phone */
+.ph{position:relative;width:300px;height:560px;border-radius:44px;background:var(--bg);box-shadow:0 0 0 8px #0C0D0F,0 0 0 9px #3A3B40,0 18px 40px rgba(0,0,0,.18);overflow:hidden}
+.ph::before{content:"";position:absolute;top:10px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:14px;background:#000;z-index:5}
+.sb{position:absolute;top:12px;left:22px;right:22px;display:flex;justify-content:space-between;font:600 11px var(--f-ui);color:var(--ink);z-index:4}
+.scr{position:absolute;inset:0;padding:50px 14px 14px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:center;gap:8px;font:500 13px var(--f-ui);color:var(--ink);height:26px}.top small{color:var(--mute);font-size:11px;font-weight:600}
+.pbar{height:4px;background:#D9DFE8;margin:8px -14px 0}.pbar i{display:block;height:100%;background:#5C84B5}
+.ctx{margin:12px 0 2px;text-align:center;font-size:12.5px;color:var(--mute)}.ctx b{color:var(--blue-d)}
+.q{margin:4px 0 10px;text-align:center;font:500 19px var(--f-disp);line-height:1.2}
+.body{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.next{margin-top:10px;height:44px;border-radius:22px;background:var(--blue);color:#fff;font:700 14px var(--f-ui);display:grid;place-items:center;flex:none}
+.card{background:var(--card);border-radius:22px;padding:10px 12px}
+.row1{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+.nm{font-weight:600;font-size:13.5px;flex:1}.val{font-size:11.5px;font-weight:600}
+.sl{height:16px;border-radius:8px;background:#DCE3E9;position:relative}.sl i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--c,var(--blue))}.sl b{position:absolute;top:-3px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--c,var(--blue));transform:translateX(-50%)}
+.seg5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.seg5 span{height:26px;border-radius:13px;background:var(--fill);font-size:10px;font-weight:700;color:var(--mute);display:grid;place-items:center}.seg5 span.on{background:var(--blue);color:#fff}
+.faces{display:flex;justify-content:space-between}.faces span{width:34px;height:34px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:18px;filter:grayscale(1);opacity:.55}.faces span.on{background:var(--gold-t);filter:none;opacity:1;box-shadow:0 0 0 2px #E8B64C}
+.chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:16px;background:#fff;border:1px solid #DDE3EA;font-size:12px;font-weight:600;color:#4A5663}.chip.on{background:#26323D;border-color:#26323D;color:#fff}
+.dots{display:flex;gap:5px;justify-content:center;margin:6px 0}.dots i{width:7px;height:7px;border-radius:50%;background:#D5DDE5}.dots i.on{width:20px;border-radius:4px;background:#26323D}
+.art{margin:6px auto;width:150px;height:150px;position:relative;display:grid;place-items:center}.art i{position:absolute;border-radius:50%;background:var(--coral-t)}.art i:nth-child(1){inset:0;opacity:.55}.art i:nth-child(2){inset:22px;opacity:.9}.art span{position:relative;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{background:#fff;border-radius:20px;padding:10px}.mini b{display:block;font-size:12.5px;margin:4px 0 8px}
+.tile{border-radius:22px;padding:12px;position:relative;overflow:hidden;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:13px}
+.tile i{position:absolute;left:0;right:0;bottom:0;background:currentColor;opacity:.14}
+.tile span{position:absolute;top:10px;left:12px;font-size:20px}.tile small{font-weight:600;font-size:11px;opacity:.8;position:relative}
+.acc{border-radius:20px;background:#fff;padding:10px 12px}.acc .h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}.acc .h small{color:var(--mute);font-weight:600;font-size:11px}
+.ta{height:90px;border-radius:20px;background:var(--fill);padding:12px;font-size:13px;color:var(--mute)}
+.mic{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;margin:6px auto;font-size:18px}
+.note{margin:8px 0 0;font-size:12.5px;color:var(--sub);max-width:300px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>“How are you feeling?” · screen options</h1>
+  <p class="lead">Every way this emotion screen could work, shown on a phone. The green one is what the app has now. Tell me the number you like and I’ll build it.</p>
+  <div id="app"></div>
+</div>
+<script>
+(function(){
+var EM=[['Depressed','☁️','sage'],['Angry','🔥','sage'],['Anxious','〰️','sage'],['Relaxed','🍃','coral'],['Happy','🙂','coral']];
+var COL={sage:['var(--sage-t)','var(--sage)'],coral:['var(--coral-t)','var(--coral)'],blue:['var(--blue-t)','var(--blue-d)'],gold:['var(--gold-t)','var(--gold)']};
+function ph(n,body,opt){opt=opt||{};return '<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="scr"><div class="top">Daily Reflection <small>'+(opt.step||'8/12')+'</small></div><div class="pbar"><i style="width:'+(opt.p||66)+'%"></i></div>'+(opt.noctx?'':'<div class="ctx">Rate how strong each emotion is <b>right now</b></div>')+'<div class="q">'+(opt.q||'How are you feeling?')+'</div><div class="body">'+body+'</div>'+(opt.nonext?'':'<div class="next">Next ›</div>')+'</div></div>';}
+function sl(p,c){return '<div class="sl" style="--c:'+c+'"><i style="width:'+p+'%"></i><b style="left:'+p+'%"></b></div>';}
+function row(e,p,label){var c=COL[e[2]];return '<div class="card"><div class="row1"><span class="ic" style="background:'+c[0]+'">'+e[1]+'</span><span class="nm">'+e[0]+'</span><span class="val" style="color:'+c[1]+'">'+label+'</span></div>'+sl(p,c[1])+'</div>';}
+var O=[];
+O.push(['grp','Sliders']);
+O.push([1,'One emotion per screen','5 separate screens · calm and focused, slowest',ph(1,'<div class="art"><i></i><i></i><span>☁️</span></div><div class="card" style="text-align:center"><b style="font:500 18px var(--f-disp)">Not at all</b><div style="margin-top:10px">'+sl(5,'var(--sage)')+'</div><div class="row1" style="justify-content:space-between;margin:8px 0 0;font-size:10.5px;color:var(--mute)"><span>Not at all</span><span>Extremely</span></div></div>',{q:'Depressed?',step:'8/16',p:50})]);
+O.push([2,'All five sliders on one screen','Current · fast, needs a little scrolling',ph(2,EM.slice(0,4).map(function(e,i){return row(e,[4,4,4,4][i]||4,'Not at all')}).join(''),{}),'cur']);
+O.push([3,'Swipeable cards','One card at a time, dots below · focus without 5 screens',ph(3,'<div class="card" style="padding:16px;margin:0 8px"><div style="text-align:center"><span class="ic" style="width:56px;height:56px;font-size:26px;margin:0 auto 6px;background:var(--sage-t)">☁️</span><b style="font:500 20px var(--f-disp)">Depressed</b></div><div style="margin:14px 0 6px">'+sl(5,'var(--sage)')+'</div><div class="row1" style="justify-content:space-between;margin:6px 0 0;font-size:10.5px;color:var(--mute)"><span>Not at all</span><span>Extremely</span></div></div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div><p class="ctx" style="margin:0">Swipe for the next feeling ›</p>')]);
+O.push([4,'Two-column compact cards','All five fit with no scrolling · smaller to tap',ph(4,'<div class="g2">'+EM.map(function(e){var c=COL[e[2]];return '<div class="mini"><span class="ic" style="background:'+c[0]+'">'+e[1]+'</span><b>'+e[0]+'</b>'+sl(8,c[1])+'</div>'}).join('')+'</div>')]);
+O.push(['grp','Tap instead of slide']);
+O.push([5,'Five-step buttons per emotion','Precise and easy to hit · replaces the slider',ph(5,EM.slice(0,3).map(function(e,i){var c=COL[e[2]];return '<div class="card"><div class="row1"><span class="ic" style="background:'+c[0]+'">'+e[1]+'</span><span class="nm">'+e[0]+'</span></div><div class="seg5">'+['None','Mild','Mod.','High','Max'].map(function(t,k){return '<span class="'+(k===[0,2,1][i]?'on':'')+'">'+t+'</span>'}).join('')+'</div></div>'}).join('')+'<div class="card" style="opacity:.55"><div class="row1" style="margin:0"><span class="ic" style="background:var(--coral-t)">🍃</span><span class="nm">Relaxed</span></div></div>')]);
+O.push([6,'Face scale','One tap per emotion · friendly, quick',ph(6,EM.slice(0,3).map(function(e,i){var c=COL[e[2]];return '<div class="card"><div class="row1"><span class="ic" style="background:'+c[0]+'">'+e[1]+'</span><span class="nm">'+e[0]+'</span></div><div class="faces">'+['😌','🙂','😐','😟','😣'].map(function(f,k){return '<span class="'+(k===[0,2,1][i]?'on':'')+'">'+f+'</span>'}).join('')+'</div></div>'}).join('')+'<div class="card" style="opacity:.55"><div class="row1" style="margin:0"><span class="ic" style="background:var(--coral-t)">🍃</span><span class="nm">Relaxed</span></div></div>')]);
+O.push([7,'Tap-to-grow tiles','Each tap fills the tile a bit more · playful, less exact',ph(7,'<div class="g2">'+[['☁️','Depressed','Not at all',0,'sage'],['🔥','Angry','Mild',30,'gold'],['〰️','Anxious','High',70,'coral'],['🍃','Relaxed','Moderate',50,'sage'],['🙂','Happy','Mild',30,'blue']].map(function(t){var c=COL[t[4]];return '<div class="tile" style="background:'+c[0]+';color:'+c[1]+'"><i style="height:'+t[3]+'%"></i><span>'+t[0]+'</span><b style="position:relative">'+t[1]+'</b><small>'+t[2]+'</small></div>'}).join('')+'</div><p class="ctx" style="margin:2px 0 0">Tap a tile to raise it</p>')]);
+O.push(['grp','Choose first, rate second']);
+O.push([8,'Pick what you feel, then rate only those','Shorter for most people · two quick steps',ph(8,'<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 8px"><span class="chip">☁️ Depressed</span><span class="chip on">🔥 Angry</span><span class="chip on">〰️ Anxious</span><span class="chip">🍃 Relaxed</span><span class="chip">🙂 Happy</span></div>'+row(EM[1],40,'Mild')+row(EM[2],72,'High'),{noctx:1,q:'Which feelings are here?'})]);
+O.push([9,'Two groups, collapsible','Difficult vs good feelings · easy to scan',ph(9,'<div class="acc"><div class="h">Difficult feelings <small>3 ▾</small></div>'+['Depressed','Angry','Anxious'].map(function(n,i){return '<div style="margin-top:10px"><div class="row1" style="margin:0 0 5px"><span class="nm" style="font-size:12.5px">'+n+'</span><span class="val" style="color:var(--sage)">Not at all</span></div>'+sl(6,'var(--sage)')+'</div>'}).join('')+'</div><div class="acc"><div class="h">Good feelings <small>2 ›</small></div></div>')]);
+O.push(['grp','Fewer questions']);
+O.push([10,'One overall mood, optional detail','Quickest · you lose the separate scores',ph(10,'<div class="art" style="width:130px;height:130px"><i></i><i></i><span>🙂</span></div><div class="card" style="text-align:center"><b style="font:500 18px var(--f-disp)">Okay</b><div style="margin-top:10px">'+sl(50,'var(--gold)')+'</div></div><div class="acc" style="margin-top:2px"><div class="h">Tell us more (optional) <small>▾</small></div></div>',{q:'How are you feeling overall?',noctx:1})]);
+O.push([11,'Say it or type it, with suggestions','Most natural · needs a parser, scores less exact',ph(11,'<div class="ta">I felt anxious this morning but a bit calmer now…</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><span class="chip">Anxious</span><span class="chip">Calm</span><span class="chip">Tired</span><span class="chip">Hopeful</span></div><div class="mic">🎤</div><p class="note">Rudra turns this into your five emotion scores.</p>',{noctx:1,q:'How are you feeling?'})]);
+var html='';var open=false;
+O.forEach(function(o){
+  if(o[0]==='grp'){if(open)html+='</div>';html+='<div class="grp">'+o[1]+'</div><div class="grid">';open=true;return;}
+  html+='<div class="item '+(o[4]||'')+'">'+o[3]+'<h3><span class="tag">'+o[0]+'</span>'+o[1]+'<em>'+o[2]+'</em></h3></div>';
+});
+if(open)html+='</div>';
+document.getElementById('app').innerHTML=html;
+})();
+</script>
+</body>
+</html>

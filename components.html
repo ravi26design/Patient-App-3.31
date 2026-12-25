@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rudra Health · Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F2;--card:#fff;--ink:#1F2A37;--sub:#5C6975;--mute:#8A94A0;--line:#E6ECF2;--fill:#EEF2F6;
+  --blue:#6C9FCC;--blue-d:#3E6E9E;--blue-t:#EAF2FA;--coral:#C25445;--coral-t:#FBE9E5;--sage:#4E8A66;--sage-t:#E3F0E6;--gold:#A27A22;--gold-t:#F7EFD7;--lav:#6B5BA8;--lav-t:#ECE8F7;
+  --shadow:0 1px 2px rgba(31,42,55,.04),0 10px 26px rgba(31,42,55,.06);
+  --stage:#E9EDF2;--wall1:#CFE0F1;--wall2:#F3E3DD;
+  --f-ui:'Inter',system-ui,sans-serif;--f-disp:'Fraunces',Georgia,serif;
+}
+html[data-theme="dark"]{
+  --bg:#141518;--card:#1F2125;--ink:#ECEEF1;--sub:#A5ADB8;--mute:#7C8591;--line:#2C2F35;--fill:#2A2D33;
+  --blue:#6C9FCC;--blue-d:#9DC3E8;--blue-t:#1C2B3D;--coral:#E58B7E;--coral-t:#3A2220;--sage:#86C79A;--sage-t:#1D3427;--gold:#E3C071;--gold-t:#38301A;--lav:#B7A8EA;--lav-t:#2A2447;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.35);
+  --stage:#101114;--wall1:#1B2638;--wall2:#2D1E22;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);-webkit-font-smoothing:antialiased;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 90px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top b{font:500 18px var(--f-disp)}
+.top .sp{flex:1}
+.top a.back{font-size:14px;font-weight:600;color:var(--blue-d)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--fill)}
+.seg button{height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+/* hero + nav */
+.hero{margin:24px 0 18px;padding:34px 28px;border-radius:30px;background:linear-gradient(135deg,#2F5379,#4F7FB0);color:#fff}
+.hero small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.hero h1{margin:8px 0 8px;font:500 40px/1.08 var(--f-disp);letter-spacing:-.02em}
+.hero p{margin:0;max-width:560px;font-size:16.5px;opacity:.9}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.nav a{height:36px;padding:0 14px;display:inline-flex;align-items:center;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:600;color:var(--sub)}
+.nav a:hover{background:var(--blue-t);color:var(--blue-d)}
+
+/* sections */
+section{margin-top:44px;scroll-margin-top:70px}
+section>h2{margin:0 0 4px;font:500 26px var(--f-disp);letter-spacing:-.01em}
+section>p.d{margin:0 0 18px;color:var(--sub);font-size:15px;max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.cell{padding:18px;border-radius:24px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.cell>h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cell>small{font-size:13px;color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.col{display:flex;flex-direction:column;gap:10px}
+
+/* ---- the app's own components (same look as the prototype) ---- */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border:0;border-radius:25px;background:var(--blue);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s}
+.b:active{transform:scale(.98)}
+html[data-theme="dark"] .b{color:#FFFFFF}
+.b.full{width:100%}
+.b.sec{background:var(--blue-t);color:var(--blue-d)}
+.b.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.b.dng{background:var(--coral);color:#fff}
+html[data-theme="dark"] .b.dng{color:#FFFFFF}
+html[data-theme="dark"] .b.sec{color:var(--blue-d)}
+html[data-theme="dark"] .b.ghost{color:var(--ink)}
+html[data-theme="dark"] .b.dis{color:var(--mute)}
+.b.dis{background:var(--fill);color:var(--mute);cursor:not-allowed}
+.b.sm{height:38px;padding:0 16px;font-size:14px}
+.b .sp{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--fill);display:grid;place-items:center;cursor:pointer}
+.fab{width:76px;height:76px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 28%,#E3A196,#CC7C71 58%,#BA675C);color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.inp{width:100%;height:52px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 16px;font:16px var(--f-ui);color:var(--ink);outline:0}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+textarea.inp{height:92px;padding:14px 16px;resize:none}
+.inp.err{border-color:var(--coral)}
+.msg{font-size:13px;color:var(--coral)}
+.sw{position:relative;width:52px;height:30px;border-radius:15px;border:0;background:#C9D3DC;cursor:pointer;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--blue)}.sw.on i{transform:translateX(22px)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:var(--fill);font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;border:0}
+.chip.on{background:var(--blue-t);color:var(--blue-d);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.tag{display:inline-flex;height:26px;align-items:center;padding:0 10px;border-radius:13px;font-size:12px;font-weight:700}
+.tag.b1{background:var(--blue-t);color:var(--blue-d)}.tag.b2{background:var(--sage-t);color:var(--sage)}.tag.b3{background:var(--gold-t);color:var(--gold)}.tag.b4{background:var(--coral-t);color:var(--coral)}.tag.b5{background:var(--lav-t);color:var(--lav)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);font-size:16px;font-weight:500;text-align:left;cursor:pointer}
+.opt.sel{border:1.5px solid var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.opt .ck{margin-left:auto;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line)}
+.opt.sel .ck{background:var(--blue);box-shadow:none}
+.rng{width:100%;-webkit-appearance:none;appearance:none;height:24px;border-radius:12px;background:linear-gradient(90deg,var(--blue) var(--p,50%),var(--fill) var(--p,50%));outline:0}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.bar{height:8px;border-radius:4px;background:var(--fill);overflow:hidden}.bar i{display:block;height:100%;width:var(--w,60%);border-radius:4px;background:var(--blue)}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--fill)}.dots i.on{width:26px;border-radius:4px;background:var(--ink)}
+.otp{display:flex;gap:8px}.otp span{flex:1;height:56px;border-radius:16px;border:1px solid var(--line);display:grid;place-items:center;font:600 22px var(--f-ui)}.otp span.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
+.crd{padding:18px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.crd.tint{border:0;background:var(--blue-t)}
+.li{display:flex;align-items:center;gap:14px;padding:12px 0}.li+.li{border-top:1px solid var(--line)}
+.li .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:700}
+.li b{display:block;font-size:16px;font-weight:600}.li small{display:block;color:var(--mute);font-size:13px}
+.gauge{display:flex;flex-direction:column;align-items:center}
+.sk{height:14px;border-radius:7px;background:linear-gradient(100deg,var(--fill) 30%,var(--line) 50%,var(--fill) 70%);background-size:220% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{background-position:-220% 0}}
+.empty{text-align:center;padding:18px 8px}.empty .ei{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--blue-t);display:grid;place-items:center;color:var(--blue-d)}
+.empty b{display:block;font-size:17px}.empty small{color:var(--sub)}
+.al{display:flex;gap:12px;padding:14px 16px;border-radius:18px;font-size:14.5px}
+.al b{display:block;font-size:15px}.al.i{background:var(--blue-t);color:var(--blue-d)}.al.s{background:var(--sage-t);color:var(--sage)}.al.w{background:var(--gold-t);color:var(--gold)}.al.e{background:var(--coral-t);color:var(--coral)}
+.toast{align-self:center;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:600;box-shadow:var(--shadow)}
+
+/* ---- phone stage for overlays ---- */
+.stage{position:relative;width:100%;max-width:340px;height:520px;margin:0 auto;border-radius:36px;overflow:hidden;background:linear-gradient(170deg,var(--wall1),var(--wall2));box-shadow:0 0 0 7px #0C0D0F,0 0 0 8px #3A3B40,var(--shadow);isolation:isolate}
+.stage::before{content:"";position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:16px;background:#000;z-index:6}
+.stage .sb{position:absolute;top:12px;left:24px;right:24px;display:flex;justify-content:space-between;font:600 12px var(--f-ui);color:var(--ink);opacity:.8;z-index:5}
+.stage .app{position:absolute;inset:0;padding:60px 18px 18px;display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.stage .app .sk{opacity:.6}
+.scrim{position:absolute;inset:0;background:rgba(15,20,26,.5);z-index:2}
+.dlg{position:absolute;left:22px;right:22px;top:50%;transform:translateY(-50%);z-index:3;padding:22px 20px 18px;border-radius:28px;background:var(--card);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;color:var(--ink)}
+.dlg .hi{width:64px;height:64px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;background:var(--blue-t);color:var(--blue-d)}
+.dlg h4{margin:0 0 6px;font:500 21px var(--f-disp)}
+.dlg p{margin:0 0 16px;font-size:14.5px;color:var(--sub)}
+.dlg .b{width:100%;height:46px;margin-top:8px;font-size:15px}
+.dlg .lk{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--sub);background:none;border:0;cursor:pointer;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:10px 20px 22px;border-radius:28px 28px 0 0;background:var(--card);color:var(--ink)}
+.sheet .gr{width:40px;height:5px;margin:0 auto 14px;border-radius:3px;background:var(--line)}
+.sheet h4{margin:0 0 4px;font:500 21px var(--f-disp)}.sheet p{margin:0 0 14px;font-size:14.5px;color:var(--sub)}
+.stars{display:flex;justify-content:center;gap:6px;margin:4px 0 14px}.stars button{border:0;background:none;padding:2px;cursor:pointer;color:var(--line)}.stars button.on{color:#E8B64C}
+.vers{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.vers span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:12px;background:var(--fill);color:var(--sub)}.vers span.n{background:var(--sage-t);color:var(--sage)}
+.rl{margin:0 0 14px;padding:0;list-style:none;text-align:left;font-size:14px;color:var(--sub)}.rl li{display:flex;gap:8px;padding:4px 0}.rl li::before{content:"✓";font-weight:700;color:var(--sage)}
+/* push notification */
+.push{position:absolute;left:12px;right:12px;z-index:4;display:flex;gap:12px;padding:12px 14px;border-radius:22px;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(0,0,0,.22);color:var(--ink)}
+.push .ai{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,#6C9FCC,#3E6E9E);display:grid;place-items:center;color:#fff}
+.push .tx{min-width:0;flex:1}.push .hd{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.02em}
+.push b{display:block;font-size:14.5px;margin-top:1px}.push p{margin:1px 0 0;font-size:14px;color:var(--sub);line-height:1.35}
+.push.ins{top:58px;animation:slideDown .6s ease both}
+@keyframes slideDown{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+.lock{position:absolute;inset:0;padding:70px 14px 0;display:flex;flex-direction:column;align-items:center;color:#fff;background:linear-gradient(170deg,#243B55,#141E30)}
+.lock .t{font:500 64px/1 var(--f-ui);letter-spacing:-.02em;margin:18px 0 4px}.lock .dt{font-size:16px;opacity:.85;margin-bottom:26px}
+.lock .push{position:static;width:100%;margin-bottom:8px}
+.perm{font-size:13px;color:var(--sub);margin-top:8px}
+.tok{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13.5px}.tok i{width:34px;height:34px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);flex:none}.tok code{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.type div{padding:6px 0}.type .k{font-size:12px;color:var(--mute);margin-top:4px}
+.nb{display:flex;justify-content:space-around;align-items:flex-end;height:72px;padding:8px 6px;border-radius:30px;background:var(--card);box-shadow:var(--shadow);position:relative}
+.nb span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--mute)}.nb span.on{color:var(--blue-d)}
+.nb .fab{width:64px;height:64px;margin-top:-30px;font-size:11px;border:4px solid var(--card)}
+footer{margin-top:60px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+<link rel="stylesheet" href="components-extra.css?v=48">
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">← Back to app</a><span class="sp"></span><b>Components</b><span class="sp"></span>
+  <div class="seg" id="themeSw"><button data-t="light" class="on">Light</button><button data-t="dark">Dark</button></div>
+</div>
+
+<div class="wrap">
+  <div class="hero"><small>Rudra Health · Design components</small><h1>Every component, in every state</h1><p>Buttons, forms, cards, dialogs, the app-update window, the rate-the-app prompt, push notifications and more. Use the Light / Dark switch above to check both themes.</p></div>
+  <nav class="nav" id="nav">
+    <a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#cards">Cards &amp; lists</a><a href="#feedback">Feedback</a><a href="#dialogs">App dialogs</a><a href="#push">Push notifications</a><a href="#perms">Permissions</a><a href="#nav2">Navigation</a><a href="#tokens">Colour &amp; type</a>
+  </nav>
+
+  <section id="buttons"><h2>Buttons</h2><p class="d">Primary actions are blue. The Help button is always coral and always reachable.</p>
+    <div class="grid">
+      <div class="cell"><h3>Primary / secondary</h3><button class="b full">Continue</button><button class="b sec full">Add medication</button><button class="b ghost full">Maybe later</button></div>
+      <div class="cell"><h3>States</h3><button class="b full"><span class="sp"></span>Saving…</button><button class="b dis full">Next</button><button class="b dng full">Log out</button></div>
+      <div class="cell"><h3>Sizes &amp; icon</h3><div class="row"><button class="b sm">Small</button><button class="b">Default</button></div><div class="row"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" aria-label="Sound"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 010 6"/></svg></button><button class="fab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>HELP</button></div></div>
+    </div>
+  </section>
+
+  <section id="forms"><h2>Forms &amp; inputs</h2><p class="d">Large, calm fields. Errors say what to fix.</p>
+    <div class="grid">
+      <div class="cell"><h3>Text field</h3><input class="inp" placeholder="First Name (Preferred)"><input class="inp err" value="john@"><span class="msg">Enter a valid email address</span></div>
+      <div class="cell"><h3>Message box</h3><textarea class="inp" placeholder="Share a win, a question or a hard moment"></textarea></div>
+      <div class="cell"><h3>Verification code</h3><div class="otp"><span>4</span><span>2</span><span class="on">7</span><span></span></div><small>We sent a 4-digit code to your phone.</small></div>
+      <div class="cell"><h3>Toggle</h3><div class="row"><button class="sw on" data-sw><i></i></button><span>Daily reminders</span></div><div class="row"><button class="sw" data-sw><i></i></button><span>Share with care team</span></div></div>
+      <div class="cell"><h3>Slider (5 levels)</h3><input class="rng" id="rng" type="range" min="1" max="5" value="3" style="--p:50%"><div class="row" style="justify-content:space-between"><small>None</small><b id="rngv">Moderate</b><small>Extreme</small></div></div>
+      <div class="cell"><h3>Option cards</h3><button class="opt sel" data-opt>My home<span class="ck"></span></button><button class="opt" data-opt>Someone else’s home<span class="ck"></span></button></div>
+      <div class="cell"><h3>Chips &amp; segmented</h3><div class="row"><button class="chip on" data-chip>All</button><button class="chip" data-chip>Completed</button><button class="chip" data-chip>Pending</button></div><div class="tabs"><button class="on">W</button><button>M</button><button>6M</button><button>Y</button></div></div>
+    </div>
+  </section>
+
+  <section id="cards"><h2>Cards &amp; lists</h2><p class="d">Soft, rounded surfaces. Each tone is used for one kind of content.</p>
+    <div class="grid">
+      <div class="cell"><h3>Recovery score</h3><div class="gauge"><svg width="190" height="110" viewBox="0 0 180 100"><path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="var(--fill)" stroke-width="14" stroke-linecap="round"/><path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="var(--blue)" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="80"/><text x="90" y="86" text-anchor="middle" font-family="Fraunces,serif" font-size="30" fill="currentColor">63</text></svg><small>RECOVERY SCORE</small></div></div>
+      <div class="cell"><h3>Next activity</h3><div class="rrnext"><div class="rrnh"><span class="rrnic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14c3-6 5-6 8 0s5 6 8 0"/></svg></span><div><h2>Managing Cravings</h2><p class="rrwhy">Surf the urge until it passes.</p></div></div><div class="rrmeta"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>6 short steps</span></div><button class="b full" style="height:58px;border-radius:29px">Start activity</button></div></div>
+      <div class="cell"><h3>Reward tiles</h3><div class="rwtiles"><div class="rwt g"><small>Earned today</small><b>$3.10</b><span>Reflection + activity</span></div><div class="rwt bl"><small>Earned this week</small><b>$3.10</b><span>Up to $25.00 with the bonus</span></div></div></div>
+      <div class="cell"><h3>List rows</h3><div><div class="li"><span class="ic" style="background:var(--sage-t);color:var(--sage)">Dr</span><div><b>Dr. Rivera</b><small>MOUD Prescriber</small></div><span class="tag b2">Online</span></div><div class="li"><span class="ic" style="background:var(--lav-t);color:var(--lav)">Th</span><div><b>Dr. Chen</b><small>Therapist · CBT</small></div></div></div></div>
+      <div class="cell"><h3>Tags &amp; badges</h3><div class="row"><span class="tag b1">Level 4 · Bloom</span><span class="tag b2">Completed</span><span class="tag b3">Pending</span><span class="tag b4">Urgent</span><span class="tag b5">New</span></div></div>
+      <div class="cell"><h3>Week tracker</h3><div class="row" style="gap:12px;justify-content:space-between"><span style="width:34px;height:34px;border-radius:50%;background:var(--blue)"></span><span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(90deg,var(--blue) 50%,var(--fill) 50%)"></span><span style="width:34px;height:34px;border-radius:50%;background:var(--fill)"></span><span style="width:34px;height:34px;border-radius:50%;border:2px dotted var(--mute)"></span></div><small>Blue: reflection + activity · Half: reflection only · Grey: not done · Dotted: still to come</small></div>
+    </div>
+  </section>
+
+  <section id="feedback"><h2>Feedback &amp; status</h2><p class="d">How the app tells people what is happening.</p>
+    <div class="grid">
+      <div class="cell"><h3>Banners</h3><div class="al i"><div><b>New insight ready</b>Your daily summary is in Insights.</div></div><div class="al s"><div><b>Reflection saved</b>Nice work. +$1.00 earned.</div></div><div class="al w"><div><b>You’re offline</b>We’ll sync when you’re back online.</div></div><div class="al e"><div><b>Couldn’t save</b>Check your connection and try again.</div></div></div>
+      <div class="cell"><h3>Toast</h3><span class="toast">Reflection time set to 8:00 AM CT</span><span class="toast">Call ended · 0:42</span></div>
+      <div class="cell"><h3>Progress &amp; steps</h3><div class="bar"><i style="--w:35%"></i></div><div class="bar"><i style="--w:75%;background:var(--sage)"></i></div><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="cell"><h3>Loading</h3><div class="row"><span class="b" style="height:44px;width:44px;padding:0;border-radius:50%"><span class="sp" style="width:20px;height:20px"></span></span><small>Analyzing your reflection…</small></div><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div><div class="sk"></div></div>
+      <div class="cell"><h3>Empty state</h3><div class="empty2"><div class="eart" style="--t:var(--sage);--tt:var(--sage-t)"><i></i><i></i><span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg></span></div><h4>No activities yet</h4><p>Finish an activity and it will show up here.</p><button class="b sm">Start an activity</button></div></div>
+    </div>
+  </section>
+
+  <section id="dialogs"><h2>App dialogs &amp; sheets</h2><p class="d">Windows the app opens over a screen: update, rating, confirmation, sheets and system states.</p>
+    <div class="grid">
+      <div class="cell"><h3>App update available</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div><div class="scrim"></div><div class="dlg upd"><div class="uart"><i></i><i></i><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M5 20h14"/></svg></span></div><h4>Update available</h4><p>Version 3.3 is ready. It takes about a minute.</p><button class="b">Update now</button><button class="lk">Remind me later</button></div></div><small>Optional update: the person can skip it.</small></div>
+      <div class="cell"><h3>Update required (forced)</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div><div class="scrim" style="background:rgba(15,20,26,.72)"></div><div class="dlg"><div class="hi" style="background:var(--coral-t);color:var(--coral)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg></div><h4>Please update to continue</h4><p>This version is no longer supported.</p><button class="b">Update now</button></div></div><small>Required update: no dismiss button.</small></div>
+      <div class="cell"><h3>Rate the app (review capture)</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div><div class="scrim"></div><div class="sheet"><div class="gr"></div><h4 style="text-align:center">Enjoying Rudra?</h4><p style="text-align:center">Tap a star to rate your experience.</p><div class="stars"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div><button class="b full" style="margin-top:6px">Submit</button><button class="lk" style="display:block;width:100%;margin-top:8px;border:0;background:none;color:var(--sub);font-weight:600;cursor:pointer">Not now</button></div></div><small>Shown after a streak or milestone. 4–5 stars can lead to the store review; lower ratings go to private feedback.</small></div>
+      <div class="cell"><h3>Thank you (after rating)</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div><div class="scrim"></div><div class="dlg"><div class="hi" style="background:var(--sage-t);color:var(--sage)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h4>Thank you!</h4><p>Your feedback helps us improve Rudra for everyone.</p><button class="b">Done</button></div></div></div>
+      <div class="cell"><h3>Confirm dialog</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div><div class="sk"></div></div><div class="scrim"></div><div class="dlg cf"><div class="hi" style="background:var(--coral-t);color:var(--coral)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 00-2 2v12a2 2 0 002 2h4M16 8l4 4-4 4M20 12H9"/></svg></div><h4>Log out of Rudra?</h4><p>You can sign back in any time. Your progress is saved.</p><div class="cfrow"><button class="b ghost">Cancel</button><button class="b dng">Log out</button></div></div></div></div>
+      <div class="cell"><h3>Bottom sheet</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div><div class="sk"></div></div><div class="scrim"></div><div class="sheet"><div class="gr"></div><h4>Add a medication</h4><p>Type the name of a medication you take.</p><input class="inp" placeholder="Type a medication…"><button class="b full" style="margin-top:10px">Add</button></div></div></div>
+      <div class="cell"><h3>Session expired</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div></div><div class="scrim"></div><div class="dlg"><div class="hi" style="background:var(--gold-t);color:var(--gold)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>You were signed out</h4><p>For your privacy we sign you out after a while. Sign in to continue.</p><button class="b">Sign in</button></div></div></div>
+      <div class="cell"><h3>No connection</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="al w" style="margin-top:6px"><div><b>You’re offline</b>Some features need internet.</div></div><div class="empty" style="margin-top:50px"><div class="ei" style="background:var(--gold-t);color:var(--gold)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0120 0M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0M12 19h.01"/></svg></div><b>Can’t load right now</b><small>Check your connection and try again.</small><div style="margin-top:12px"><button class="b sm">Try again</button></div></div></div></div></div>
+      <div class="cell"><h3>Maintenance</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app" style="align-items:center;justify-content:center;text-align:center"><div class="empty"><div class="ei"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></div><b>We’ll be right back</b><small>Rudra is getting a quick update. Please try again in a few minutes.</small></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="push"><h2>Push notifications</h2><p class="d">Short, kind and useful. Tap “Replay” to see a notification slide in.</p>
+    <div class="grid">
+      <div class="cell"><h3>In-app banner (live)</h3><div class="stage" id="pushStage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:50%;margin-top:8px"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div><div class="push ins" id="pushLive"><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="tx"><span class="hd"><span>RUDRA</span><span>now</span></span><b>Time for your daily reflection</b><p>It takes about 2 minutes. Earn $1.00.</p></span></div></div><button class="b sec sm" id="replay">Replay</button></div>
+      <div class="cell"><h3>On the lock screen</h3><div class="stage"><div class="lock"><div class="dt">Tuesday, December 2</div><div class="t">8:00</div><div class="push"><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="tx"><span class="hd"><span>RUDRA</span><span>8:00 AM</span></span><b>Good morning, John</b><p>One minute for you, then one small step.</p></span></div><div class="push"><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><span class="hd"><span>RUDRA</span><span>Yesterday</span></span><b>You earned $3.00</b><p>Reflection + activity complete. Nice work.</p></span></div></div></div></div>
+      <div class="cell"><h3>Notification types</h3><div class="col">
+        <div class="push" style="position:static"><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="tx"><span class="hd"><span>DAILY REFLECTION</span><span>8:00 AM</span></span><b>Time for your daily reflection</b></span></div>
+        <div class="push" style="position:static"><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5"/></svg></span><span class="tx"><span class="hd"><span>REWARD</span><span>2m</span></span><b>$1.00 added to Insights</b></span></div>
+        <div class="push" style="position:static"><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-6.4A8 8 0 1121 12z"/></svg></span><span class="tx"><span class="hd"><span>MESSAGE</span><span>12m</span></span><b>Dr. Rivera</b><p>Thanks for checking in. See you Thursday.</p></span></div>
+        <div class="push" style="position:static"><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="tx"><span class="hd"><span>APPOINTMENT</span><span>1h</span></span><b>Visit with Dr. Chen tomorrow, 2:00 PM</b></span></div>
+        <div class="push" style="position:static"><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4c3 3 5 5.5 5 8.5A5 5 0 017 12.5C7 9.5 9 7 12 4z"/></svg></span><span class="tx"><span class="hd"><span>ACTIVITY</span><span>3h</span></span><b>Your next activity is ready</b></span></div>
+      </div></div>
+      <div class="cell"><h3>App icon badge</h3><div class="row" style="gap:20px"><div style="position:relative"><span class="appicon"></span><span style="position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#E5484D;color:#fff;font:700 12px var(--f-ui);display:grid;place-items:center;padding:0 6px">2</span></div><small>Count of things waiting: reflection, activity, messages.</small></div></div>
+    </div>
+  </section>
+
+  <section id="perms"><h2>Permission prompts</h2><p class="d">Ask in plain words first, then show the system prompt.</p>
+    <div class="grid">
+      <div class="cell"><h3>Notifications (pre-prompt)</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div><div class="sk"></div></div><div class="scrim"></div><div class="dlg"><div class="hi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15zM10 21h4"/></svg></div><h4>Stay on track with reminders</h4><p>We’ll send one gentle reminder a day, at the time you choose.</p><button class="b">Turn on reminders</button><button class="lk">Not now</button></div></div></div>
+      <div class="cell"><h3>System permission (iOS)</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div></div><div class="scrim"></div><div class="dlg sys" style="padding:20px 0 0;border-radius:20px"><h4 style="font:600 17px var(--f-ui);padding:0 18px">“Rudra” Would Like to Send You Notifications</h4><p style="padding:0 18px;font-size:13px">Notifications may include alerts, sounds and icon badges.</p><div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)"><button class="lk" style="margin:0;padding:14px;border-right:1px solid var(--line)">Don’t Allow</button><button class="lk" style="margin:0;padding:14px;color:var(--blue-d)">Allow</button></div></div></div></div>
+      <div class="cell"><h3>Location (before using the map)</h3><div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="app"><div class="sk" style="width:55%"></div></div><div class="scrim"></div><div class="sheet"><div class="gr"></div><h4>Use your location?</h4><p>Rudra notices places you spend time to ask a few quick questions. Your location stays private.</p><button class="b full">Allow while using the app</button><button class="b ghost full" style="margin-top:8px">Not now</button></div></div></div>
+    </div>
+  </section>
+
+  <section id="nav2"><h2>Navigation</h2><p class="d">Bottom bar with the always-on Help button, and the top bar patterns.</p>
+    <div class="grid">
+      
+      <div class="cell"><h3>Top bars</h3><div class="row" style="justify-content:space-between"><button class="ib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b style="font:500 18px var(--f-disp)">Daily Reflection <small style="color:var(--mute);font:600 12px var(--f-ui)">3/12</small></b><button class="ib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 010 6"/></svg></button></div><div class="bar"><i style="--w:25%"></i></div></div>
+    </div>
+  </section>
+
+  <section id="tokens"><h2>Colour &amp; type</h2><p class="d">Two fonts: Fraunces for titles and big numbers, Inter for everything else.</p>
+    <div class="grid">
+      <div class="cell"><h3>Brand colours</h3><div class="tok"><i style="background:var(--blue)"></i>Primary blue<code>#6C9FCC</code></div><div class="tok"><i style="background:#C25445"></i>Help / crisis coral<code>#C25445</code></div><div class="tok"><i style="background:#4E8A66"></i>Success green<code>#4E8A66</code></div><div class="tok"><i style="background:#A27A22"></i>Reward gold<code>#A27A22</code></div><div class="tok"><i style="background:#6B5BA8"></i>Insight purple<code>#6B5BA8</code></div></div>
+      <div class="cell type"><h3>Type</h3><div style="font:500 28px var(--f-disp)">Page title · Fraunces 28</div><div class="k">Titles and large numbers</div><div style="font:500 24px var(--f-disp)">Question title · 24</div><div style="font:600 17px var(--f-ui)">Card title · Inter 17 semibold</div><div style="font:400 16px var(--f-ui)">Body text · Inter 16</div><div style="font:500 13px var(--f-ui);color:var(--mute)">Caption · Inter 13</div></div>
+      <div class="cell"><h3>Corner radius</h3><div class="row"><span style="width:60px;height:60px;border-radius:14px;background:var(--blue-t)"></span><span style="width:60px;height:60px;border-radius:22px;background:var(--blue-t)"></span><span style="width:60px;height:60px;border-radius:50%;background:var(--blue-t)"></span></div><small>Chips and pills: fully round · Cards: 22–28 · Sheets: 28 top</small></div>
+    </div>
+  </section>
+  <div id="extra"></div>
+  <footer>Rudra Health prototype · component library</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var t=localStorage.getItem("rudra_theme"); if(t==="dark"||t==="light") root.setAttribute("data-theme",t);}catch(e){}
+  var sw=document.getElementById("themeSw");
+  function mark(){[].forEach.call(sw.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.t===root.getAttribute("data-theme"))})}
+  mark();
+  sw.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;root.setAttribute("data-theme",b.dataset.t);try{localStorage.setItem("rudra_theme",b.dataset.t)}catch(x){}mark()});
+  document.querySelectorAll("[data-sw]").forEach(function(b){b.addEventListener("click",function(){b.classList.toggle("on")})});
+  document.querySelectorAll("[data-chip]").forEach(function(c){c.addEventListener("click",function(){var p=c.parentNode;[].forEach.call(p.children,function(x){x.classList.toggle("on",x===c)})})});
+  document.querySelectorAll("[data-opt]").forEach(function(o){o.addEventListener("click",function(){var p=o.parentNode;[].forEach.call(p.querySelectorAll("[data-opt]"),function(x){x.classList.toggle("sel",x===o)})})});
+  var rng=document.getElementById("rng"),rv=document.getElementById("rngv"),lab=["None","Mild","Moderate","Considerable","Extreme"];
+  rng.addEventListener("input",function(){rng.style.setProperty("--p",(rng.value-1)*25+"%");rv.textContent=lab[rng.value-1]});
+  var stars=document.getElementById("stars");
+  stars.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var n=+b.dataset.s;[].forEach.call(stars.children,function(x){x.classList.toggle("on",+x.dataset.s<=n)})});
+  var live=document.getElementById("pushLive");
+  document.getElementById("replay").addEventListener("click",function(){live.style.animation="none";void live.offsetWidth;live.style.animation=""});
+})();
+</script>
+<script src="components-extra.js?v=57"></script>
+</body>
+</html>
