@@ -644,3 +644,9 @@ ol.cp-ls li{margin:0 0 10px}
 
 /* prototype: no login / log out / reset / replay intro anywhere */
 [data-act=me-logout],[data-act=me-reset],[data-act=me-replay],.me-logout{display:none!important}
+
+/* reading page hero: icon on the left, title on the right */
+.cpi-hero{display:flex!important;align-items:center;gap:14px;min-height:0!important;padding:16px 18px!important}
+.cpi-hero .cpi-wave{flex:none;margin:0!important}
+.cpi-hero h2{margin:0!important;font-size:24px!important;line-height:1.15}
+.cpi-hero h2{font-size:21px!important;white-space:nowrap}
