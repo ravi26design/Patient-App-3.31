@@ -681,3 +681,8 @@ ol.cp-ls li{margin:0 0 10px}
 .cpt-s i{background:#CBD5E1}
 .cpt-s.cur i{background:#3E6393}.cpt-s.done i{background:#2E9E62}
 .cpl .cpt-s{cursor:pointer!important;opacity:1!important}
+
+/* reading page: no fade/slide-in on the content, so no half-drawn frames over the title */
+.cpi-layer .cp-wrap,.cpi-layer .cp-wrap>*{animation:none!important;opacity:1!important;transform:none!important}
+.cpi-hero,.cpi-hero h2{background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important}
+.cpi-hero::before,.cpi-hero::after{display:none!important;content:none!important}
