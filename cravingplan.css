@@ -781,3 +781,8 @@ ol.cp-ls li{margin:0 0 10px}
 .cpt-s i{display:block;width:100%;min-width:100%;flex:0 0 7px;height:7px;min-height:7px;align-self:stretch;font-style:normal;background-clip:padding-box}
 .cpt{width:100%}
 .cp-layer .cpl-nav .btn.ghost[data-act=cp-cancel-ask]{flex:0 0 96px!important;width:96px!important}
+
+/* Cancel/Back + Continue: always pinned to the very bottom of the screen */
+.cp-layer .cp-wrap:has(>.cp-nav){padding-bottom:0!important;margin-bottom:0!important}
+.cp-layer .cp-body:has(.cp-nav){padding-bottom:0!important}
+.cp-layer .cp-wrap>.cp-nav{position:sticky!important;bottom:0!important;margin:10px -16px 0!important;padding:12px 16px 14px!important;background:#F7F6F2!important;border-top:1px solid #ECEEF1;z-index:5}
