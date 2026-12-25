@@ -710,3 +710,7 @@ ol.cp-ls li{margin:0 0 10px}
 .oh-ttl{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:700;letter-spacing:-.01em;color:#26313B;line-height:1}
 .oh-top .oh-lead{flex:1;position:relative}
 .oh-top .oh-ttl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+
+/* reopened topic shows it is done */
+.cps-done{display:inline-flex;align-items:center;gap:5px;margin:-4px 0 12px;padding:4px 10px;border-radius:999px;background:#E6F5EC;color:#1E7A4B;font-size:13px;font-weight:600}
+.cps-foot .btn.ok.seen{animation:none}
