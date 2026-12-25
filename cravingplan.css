@@ -773,3 +773,5 @@ ol.cp-ls li{margin:0 0 10px}
 .cp-xhead .plain-btn,.cp-xhead .fh-t,.cp-xhead .md-sp{display:none!important}
 .cp-layer .cp-xhead+.cp-body{padding-top:2px!important}
 .cp-layer .cp-xhead+.cp-body{padding-top:10px!important}
+/* selected strategy: only the tick shows it, no row highlight */
+.cpl .cpl-s.on,.cpl .cpl-sec .cpl-s.on{background:transparent!important}
