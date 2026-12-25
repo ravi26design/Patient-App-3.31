@@ -365,7 +365,7 @@
   }
   const introPaint = () => { const b = $('.cp-body', INTRO.layer); const k = INTRO.layer.scrollTop; b.innerHTML = introHTML(); INTRO.layer.scrollTop = k; };
   function openIntro() {
-    INTRO.opened = {}; INTRO.layer = pushLayer(`${mdHead('Before you start')}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer cpi-layer'); introPaint();
+    INTRO.opened = {}; INTRO.layer = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer cpi-layer'); introPaint();
   }
   function closeTopic() { const sh = INTRO.sheet; if (!sh) return; INTRO.sheet = null; sh.classList.remove('in'); setTimeout(() => sh.remove(), 280); }
   function openTopic(l) {   // full text in a bottom sheet over the list
