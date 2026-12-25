@@ -674,3 +674,10 @@ ol.cp-ls li{margin:0 0 10px}
 .cpi-layer .cp-wrap>*,.cpi-layer .cp-body>*{flex-shrink:0!important}
 .cpi-hero{display:block!important;height:auto!important;min-height:0!important;padding:6px 2px 12px!important}
 .cpi-hero h2{height:auto!important;padding-bottom:2px;overflow:visible!important}
+
+/* step tabs: all tappable, none look disabled */
+.cpt-s b,.cpl .cpt-s b{color:#4A5663!important}
+.cpt-s.cur b{color:#26313B!important}
+.cpt-s i{background:#CBD5E1}
+.cpt-s.cur i{background:#3E6393}.cpt-s.done i{background:#2E9E62}
+.cpl .cpt-s{cursor:pointer!important;opacity:1!important}

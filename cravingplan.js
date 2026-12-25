@@ -133,7 +133,7 @@
   const VIS = ACTS.filter(a => ENABLED.includes(a.id));
   const actOf = id => VIS.find(x => x.id === id);
   /* Activities come one step at a time: a step opens once the one before it has been saved. */
-  const unlocked = id => { const i = VIS.findIndex(a => a.id === id); return i === 0 || (i > 0 && entries(VIS[i - 1].id).length > 0); };
+  const unlocked = id => VIS.some(a => a.id === id);   // every step is open: people can jump between the tabs freely
   const nextAct = id => { const i = VIS.findIndex(a => a.id === id); return VIS[i + 1] || null; };
   const linkOk = to => to.startsWith('l:') || (ENABLED.includes(to.slice(2)) && unlocked(to.slice(2)));
 
