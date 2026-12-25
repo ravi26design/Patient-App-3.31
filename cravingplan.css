@@ -656,3 +656,6 @@ ol.cp-ls li{margin:0 0 10px}
 .cpi-hero .cpi-wave{display:none!important}
 .cpi-hero{padding-left:4px!important}
 .cpi-hero h2{font-size:30px!important;line-height:1.15;white-space:normal!important}
+
+/* main tab bar: docked to the very bottom, no gap */
+#phone .nav,.nav{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;transform:none!important;margin:0!important;border-radius:22px 22px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;border-top:1px solid #E9EDF2!important;background:#fff!important;box-shadow:0 -4px 16px rgba(40,60,90,.05)!important}
