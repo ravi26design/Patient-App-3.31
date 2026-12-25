@@ -669,3 +669,8 @@ ol.cp-ls li{margin:0 0 10px}
 .cpl-save,.cpl-nav .btn,.cpi-cta .btn,.cpi-cta button,.cps-foot .btn,.cps-foot button,.cps-saved .btn,.cpd-act .btn{height:48px!important;min-height:0!important;font-size:15.5px!important;font-weight:600;border-radius:24px!important;padding:0 20px}
 .cpl-nav .btn.ghost{flex:0 0 auto;min-width:92px}
 .cps-foot,.cpi-cta{padding-top:10px!important;padding-bottom:12px!important}
+
+/* reading page: never squeeze the title (flex column was shrinking it under the list) */
+.cpi-layer .cp-wrap>*,.cpi-layer .cp-body>*{flex-shrink:0!important}
+.cpi-hero{display:block!important;height:auto!important;min-height:0!important;padding:6px 2px 12px!important}
+.cpi-hero h2{height:auto!important;padding-bottom:2px;overflow:visible!important}
