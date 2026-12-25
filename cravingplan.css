@@ -650,3 +650,6 @@ ol.cp-ls li{margin:0 0 10px}
 .cpi-hero .cpi-wave{flex:none;margin:0!important}
 .cpi-hero h2{margin:0!important;font-size:24px!important;line-height:1.15}
 .cpi-hero h2{font-size:21px!important;white-space:nowrap}
+.cpi-hero{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 4px 10px!important}
+.cpi-hero .cpi-wave{background:transparent!important;width:auto!important;height:auto!important;margin:0!important}
+.cpi-hero{gap:10px!important;padding-left:2px!important}
